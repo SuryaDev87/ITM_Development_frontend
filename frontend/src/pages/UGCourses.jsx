@@ -434,7 +434,7 @@ export default function UGCourses() {
 
                   {/* Massive seat count */}
                   <div className="bg-white/15 backdrop-blur border border-white/20 rounded-3xl p-7">
-                    <div className="text-[10px] font-black uppercase tracking-[0.3em] text-white/70 mb-2">Annual Intake</div>
+                    <div className="text-[10px] font-black uppercase tracking-[0.3em] text-white/70 mb-2">Sanction Intake</div>
                     <div className="text-7xl md:text-8xl font-black tracking-[-0.05em] leading-none">
                       <BigNumber value={active.seats} />
                     </div>

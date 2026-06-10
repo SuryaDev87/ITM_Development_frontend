@@ -12,7 +12,6 @@ const ChatbotWidget = () => {
     setIsOpen(false);
   }, []);
 
-  // Global Escape key listener to close chat
   useEffect(() => {
     const handleKeyDown = (e) => {
       if (e.key === 'Escape' && isOpen) {
@@ -25,14 +24,8 @@ const ChatbotWidget = () => {
 
   return (
     <>
-      {/* Chat Panel */}
       <ChatPanel isOpen={isOpen} onClose={handleClose} />
 
-      {/* Floating Button — on mobile sits ABOVE the FloatingSidebar FAB stack
-          (What's New / WhatsApp / Call / Inquiry / Apply Now). Those buttons
-          live at bottom-4 right-4 and are ~44px tall, so we pad the chatbot
-          another ~60px up on mobile and revert to the original bottom-right
-          corner on sm+ where the FloatingSidebar uses a vertical right rail. */}
       <AnimatePresence>
         <motion.div
           initial={{ scale: 0, opacity: 0, y: 20 }}
@@ -40,12 +33,12 @@ const ChatbotWidget = () => {
           transition={{ type: 'spring', stiffness: 260, damping: 20, delay: 0.5 }}
           className="fixed bottom-20 right-3 sm:bottom-6 sm:right-6 z-[9999] flex flex-col items-center"
         >
-          {/* Label tooltip — shown on every viewport so users notice the agent. */}
+          {/* Tooltip: Now White Background with Red Text */}
           <motion.div
             initial={{ opacity: 0, y: 5 }}
             animate={{ opacity: isOpen ? 0 : 1, y: isOpen ? 5 : 0 }}
             transition={{ delay: isOpen ? 0 : 1.5, duration: 0.3 }}
-            className="mb-2 px-2.5 py-1 sm:px-3 sm:py-1.5 bg-[#800000] text-white text-[10px] sm:text-[11px] font-bold tracking-wider rounded-lg shadow-lg shadow-[#800000]/30 whitespace-nowrap pointer-events-none"
+            className="mb-2 px-2.5 py-1 sm:px-3 sm:py-1.5 bg-white text-[#800000] border border-[#800000]/20 text-[10px] sm:text-[11px] font-bold tracking-wider rounded-lg shadow-lg shadow-gray-200/50 whitespace-nowrap pointer-events-none"
           >
             <span className="flex items-center gap-1.5">
               <svg className="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
@@ -53,28 +46,27 @@ const ChatbotWidget = () => {
               </svg>
               Ask Saathi
             </span>
-            <div className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-2 h-2 bg-[#800000] rotate-45" />
+            <div className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-2 h-2 bg-white rotate-45 border-r border-b border-[#800000]/20" />
           </motion.div>
 
-          {/* Button wrapper for proper absolute positioning */}
           <div className="relative group">
-            {/* Pulse ring */}
-            <div className={`absolute inset-0 rounded-full bg-rose-500/30 animate-ping ${isOpen ? 'opacity-0' : 'opacity-100'}`} style={{ animationDuration: '2s' }} />
+            {/* Pulse ring: Now Red */}
+            <div className={`absolute inset-0 rounded-full bg-[#800000]/30 animate-ping ${isOpen ? 'opacity-0' : 'opacity-100'}`} style={{ animationDuration: '2s' }} />
 
-            {/* Button */}
+            {/* Button: Now White with Red Icon */}
             <motion.button
               onClick={toggleChat}
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
-              className={`relative w-14 h-14 rounded-full flex items-center justify-center shadow-2xl transition-all duration-300 ${
+              className={`relative w-14 h-14 rounded-full flex items-center justify-center shadow-2xl transition-all duration-300 border-2 ${
                 isOpen
-                  ? 'bg-gradient-to-br from-gray-600 to-gray-800 rotate-90'
-                  : 'bg-gradient-to-br from-rose-600 to-[#800000] group-hover:from-rose-700 group-hover:to-[#5a0000]'
+                  ? 'bg-[#800000] border-[#800000] rotate-90'
+                  : 'bg-white border-[#800000] group-hover:bg-gray-50'
               }`}
               style={{
                 boxShadow: isOpen
-                  ? '0 10px 25px -5px rgba(0, 0, 0, 0.2)'
-                  : '0 10px 25px -5px rgba(128, 0, 0, 0.4), 0 4px 10px -5px rgba(128, 0, 0, 0.3)',
+                  ? '0 10px 25px -5px rgba(128, 0, 0, 0.3)'
+                  : '0 10px 25px -5px rgba(0, 0, 0, 0.1)',
               }}
               aria-label={isOpen ? "Close chat" : "Open chat"}
             >
@@ -83,7 +75,7 @@ const ChatbotWidget = () => {
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M6 18L18 6M6 6l12 12" />
                 </svg>
               ) : (
-                <svg className="w-7 h-7 text-white" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <svg className="w-7 h-7 text-[#800000]" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
                   {/* Ears */}
                   <path d="M28 42 H22 A6 6 0 0 0 16 48 V52 A6 6 0 0 0 22 58 H28" stroke="currentColor" strokeWidth="6" strokeLinecap="round" strokeLinejoin="round" />
                   <path d="M72 42 H78 A6 6 0 0 1 84 48 V52 A6 6 0 0 1 78 58 H72" stroke="currentColor" strokeWidth="6" strokeLinecap="round" strokeLinejoin="round" />
