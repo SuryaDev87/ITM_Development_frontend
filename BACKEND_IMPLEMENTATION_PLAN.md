@@ -814,7 +814,7 @@ Each phase ends in a runnable state. Don't skip phase exits.
 2. Add `pyproject.toml` + `requirements.txt` + `Dockerfile` + `docker-compose.yml` + `.env.example`.
 3. Drop in `app/core/{config,database,security,rbac,storage,logging}.py`.
 4. Write the **users / scopes / audit / media / settings** migration first — it unblocks everything.
-5. Seed default super-admin (`admin / admin123`, **forced rotation on first login**).
+5. Provision the initial super-admin through a secure, environment-specific process; never publish or reuse default credentials, and require credential rotation before production use.
 6. Verify the existing `Login.jsx` three-tab UI still works against the new `/api/auth/*` endpoints.
 7. Open the first scoped editor (`dept.cse`) and migrate `CSDepartment.jsx` to read from the API — this is the template for every other page.
 
