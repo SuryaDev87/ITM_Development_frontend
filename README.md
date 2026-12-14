@@ -1,113 +1,52 @@
-# ITM Gwalior — official website (CMS + RBAC)
+# ITM Gwalior — official website and CMS
 
-Production rewrite of `itmgoi.in` as a modern stack:
+The official website for the Institute of Technology and Management, Gwalior is live at **[www.itmgoi.in](https://www.itmgoi.in/)**.
 
-- **Frontend** — React 19 + Vite + Tailwind + Framer Motion + React Query
-- **Backend** — FastAPI + SQLAlchemy 2 + Alembic + PostgreSQL 16 + Redis 7
-- **Auth** — JWT (access + refresh), Argon2id, 50-scope RBAC, 3-tier login
-  (super-admin · scoped editor · student/faculty)
-- **Storage** — S3-compatible object storage (Cloudflare R2 / Hostinger),
-  Pillow-generated WebP variants
-- **Deploy** — Docker Compose on a Hostinger VPS behind nginx + Let's Encrypt,
-  GitHub Actions CI/CD, nightly encrypted DB backups
+This repository contains the website and its supporting content-management system. It is a collaborative project covering the public-facing React application, FastAPI services, PostgreSQL data layer, role-based content editing, and deployment configuration.
 
-> **Master plan & rationale** → [`BACKEND_IMPLEMENTATION_PLAN.md`](./BACKEND_IMPLEMENTATION_PLAN.md)
-> **Doc index** → [`docs/`](./docs)
+## Technology
 
----
-
-## Quickstart (5 minutes)
-
-You need: Docker, Node 20, Python 3.11.
-
-```bash
-# 1. Backend
-cd backend
-cp .env.example .env
-docker compose up -d                 # api + postgres + redis + adminer
-docker compose exec api alembic upgrade head
-docker compose exec api python -m scripts.seed
-
-# 2. Frontend
-cd ../frontend
-npm install
-npm run dev                          # http://localhost:5173
-```
-
-- Public site: <http://localhost:5173>
-- API docs:   <http://localhost:8000/api/docs>
-- DB UI:      <http://localhost:8080>  (Adminer; server=db user=itm pass=itm db=itm)
-
-Default super-admin: `admin / admin123` — **change on first login**.
-
-## How it's organised
-
-| Folder | What's in it |
+| Layer | Technology |
 |---|---|
-| `backend/`  | FastAPI app (`app/`), alembic migrations, seed scripts, pytest suite, Dockerfile, dev compose |
-| `frontend/` | Vite + React SPA, typed axios clients, React Query hooks, public + admin pages |
-| `deploy/`   | `nginx.conf` · `docker-compose.prod.yml` · `backup.sh` · `DEPLOY.md` · `RESTORE.md` · `locustfile.py` |
-| `docs/`     | `DEMO.md` · `ARCHITECTURE.md` · `RBAC.md` · `API.md` · `REQUIREMENT_COVERAGE.md` |
-| `postman/`  | `itmgoi.postman_collection.json` |
-| `.github/workflows/` | `ci.yml` + `deploy.yml` |
+| Frontend | React 19, Vite, Tailwind CSS, Framer Motion, React Query |
+| Backend | FastAPI, SQLAlchemy 2, Alembic |
+| Database | PostgreSQL |
+| Authentication and access | JWT, Argon2id, role-based access control |
+| Storage | S3-compatible object storage |
+| Deployment | Docker Compose, nginx, Let's Encrypt, GitHub Actions |
 
-## Documentation index
+## Repository layout
 
-| Doc | When to read it |
+| Path | Purpose |
 |---|---|
-| [`BACKEND_IMPLEMENTATION_PLAN.md`](./BACKEND_IMPLEMENTATION_PLAN.md) | One-time: understand the original 12-phase plan and why each choice was made |
-| [`docs/ARCHITECTURE.md`](./docs/ARCHITECTURE.md) | Big-picture diagram, folder layout, data model groups |
-| [`docs/RBAC.md`](./docs/RBAC.md) | Roles + the full 50-scope registry + how endpoint protection works |
-| [`docs/API.md`](./docs/API.md) | Quickstart with curl; the canonical reference is `/api/docs` |
-| [`docs/DEMO.md`](./docs/DEMO.md) | 15-minute viva script you can run live |
-| [`docs/REQUIREMENT_COVERAGE.md`](./docs/REQUIREMENT_COVERAGE.md) | Sign-off checklist — 29 user-stated requirements + go-live items |
-| [`deploy/DEPLOY.md`](./deploy/DEPLOY.md) | Hostinger VPS runbook: DNS, SSL, first boot, GitHub Actions wiring |
-| [`deploy/RESTORE.md`](./deploy/RESTORE.md) | Backup decrypt + restore + quarterly DR drill |
-| [`backend/README.md`](./backend/README.md) | Backend dev quickstart, common alembic / pytest commands |
+| `frontend/` | Public website and admin/editor interfaces |
+| `backend/` | FastAPI application, database models, migrations, and API routes |
+| `deploy/` | Production deployment, nginx, backup, and restore configuration |
+| `docs/` | Architecture, API, RBAC, demo, and requirement documentation |
+| `postman/` | API collection |
+| `.github/workflows/` | CI and deployment workflows |
 
-## Three-tier login
+## Documentation
 
-| Tier | Login form tab | Default test account |
-|---|---|---|
-| Super-admin (edits anything) | **Admin** | `admin / admin123` |
-| Scoped editor (one or more `dept.cse`, `placements.tap`, … scopes) | **Admin** | `cs_editor / cs-editor@123`, `placement_editor / placement@123` |
-| Faculty (read-only + own dashboard) | **Faculty** | `faculty@itmgoi.in / faculty@123` |
-| Student (read-only + own dashboard) | **Student** | `ITM2022CS001 / ITM2022CS001` |
+- [Architecture](./docs/ARCHITECTURE.md)
+- [API reference](./docs/API.md)
+- [Role-based access control](./docs/RBAC.md)
+- [Demo guide](./docs/DEMO.md)
+- [Requirement coverage](./docs/REQUIREMENT_COVERAGE.md)
+- [Deployment guide](./deploy/DEPLOY.md)
+- [Backup and restore](./deploy/RESTORE.md)
+- [Original implementation plan](./BACKEND_IMPLEMENTATION_PLAN.md)
 
-Created by `python -m scripts.seed` on a virgin database; idempotent on
-subsequent runs.
+## Local development
 
-## Common dev tasks
+The local development workflow uses Docker for the backend dependencies and npm for the frontend. See the relevant backend and deployment documentation for environment setup and commands.
 
-```bash
-# Backend
-cd backend
-docker compose logs -f api
-docker compose exec api alembic revision --autogenerate -m "add foo"
-docker compose exec api alembic upgrade head
-docker compose exec api python -m scripts.seed
-docker compose exec api pytest tests
-docker compose exec api ruff check .
+Do not copy development credentials into a deployed environment. Use unique production secrets, rotate any credentials that have ever been committed, and keep environment files and private keys out of version control.
 
-# Frontend
-cd frontend
-npm run dev
-npx eslint src/api src/hooks src/pages/admin
-npm run build          # produces frontend/dist
-```
+## Project status
 
-## Production
-
-See [`deploy/DEPLOY.md`](./deploy/DEPLOY.md). A push to `main` triggers
-[`.github/workflows/deploy.yml`](./.github/workflows/deploy.yml) which:
-
-1. builds the API image and pushes it to GHCR with the commit SHA tag,
-2. builds the React bundle as an artifact,
-3. rsyncs the bundle to `/var/www/itmgoi/dist`,
-4. SSHes to the VPS, runs `alembic upgrade head` and `scripts.seed`,
-5. restarts only the API container,
-6. health-checks before declaring success.
+The public website is deployed. This repository also contains the application source, CMS functionality, and operational documentation used to develop and maintain the system.
 
 ## License
 
-Internal project for Institute of Technology and Management, Gwalior.
+Internal project for the Institute of Technology and Management, Gwalior.
