@@ -1,86 +1,14 @@
-# ITM Gwalior — Website Onboarding Guide
+# ITM Gwalior — project onboarding
 
-## Project Overview
-This is the official website for **Institute of Technology and Management (ITM), Gwalior** — a full-stack app with a React/Vite frontend and a FastAPI backend.
+This guide has been superseded by the current project documentation.
 
----
+- **Live website:** [www.itmgoi.in](https://www.itmgoi.in/)
+- **Canonical project overview and local development:** [README.md](./README.md)
+- **Architecture:** [docs/ARCHITECTURE.md](./docs/ARCHITECTURE.md)
+- **API reference:** [docs/API.md](./docs/API.md)
+- **Roles and permissions:** [docs/RBAC.md](./docs/RBAC.md)
+- **Deployment:** [deploy/DEPLOY.md](./deploy/DEPLOY.md)
 
-## Running the Project
+The previous instructions described an earlier frontend/backend layout and database setup. Use the linked documentation for the current repository structure and commands.
 
-### Backend (FastAPI)
-```bash
-cd backend
-uvicorn main:app --reload --port 8000
-```
-- Swagger UI: http://localhost:8000/api/docs
-- Health check: http://localhost:8000
-
-### Frontend (React + Vite)
-```bash
-cd client
-npm install
-npm run dev
-```
-- App: http://localhost:5173
-
----
-
-## Tech Stack
-| Layer | Tech |
-|---|---|
-| Frontend | React 18, Vite, Tailwind CSS, Framer Motion |
-| Backend | FastAPI, SQLAlchemy, SQLite, Python 3.10 |
-| Auth | JWT (python-jose), bcrypt |
-| Icons | Lucide React |
-
----
-
-## Key Pages & Routes
-
-| Route | Description |
-|---|---|
-| `/` | Home — Hero, Stats, Director Vision, Departments |
-| `/onboarding` | **New student onboarding checklist** |
-| `/admissions` | Admissions overview with programme finder |
-| `/tap` | Training & Placement cell |
-| `/cs`, `/it`, `/ece`, `/me`, `/ce`, `/mba` | Department pages |
-| `/research` | Research overview and sub-pages |
-| `/library` | Central Library |
-| `/admin` | Admin dashboard (protected, login at `/admin/login`) |
-
-**Default admin credentials:** `admin` / `admin123` (change before production)
-
----
-
-## Project Structure
-```
-ITMGOI-Sanidhya/
-├── client/               # React frontend
-│   └── src/
-│       ├── components/   # Shared UI (Header, Footer, Hero, etc.)
-│       ├── pages/        # Route-level pages
-│       ├── data/         # Static data (itm_data.js, admissions_data.js)
-│       └── context/      # AuthContext
-└── backend/              # FastAPI backend
-    ├── router/           # API route handlers
-    ├── model/            # SQLAlchemy ORM models
-    ├── schema/           # Pydantic schemas
-    ├── control/          # Config, DB, security
-    └── main.py           # App entry point
-```
-
----
-
-## Design System
-- **Primary color:** `#800000` (maroon)
-- **Dark accent:** `#3e0202`
-- **Background tint:** `#fbf7f2`
-- **Font:** Inter (Google Fonts)
-- **Component pattern:** `bg-white rounded-2xl border border-gray-100 shadow-sm`
-- **Buttons:** `bg-[#800000] text-white rounded-full font-black text-[11px] tracking-widest`
-
----
-
-## Branches
-- `main` — production
-- `sanidhya-branch` — active development (current)
+Do not use credentials copied from old setup notes. Provision and rotate credentials securely for each environment, and keep secrets outside version control.
